@@ -230,6 +230,11 @@ HELP;
 							$phpunit_config = COREPATH.'phpunit.xml';
 						}
 
+						// Run phpunit with the same PHP binary that is running oil (unless oil.phpunit.php_binary says otherwise),
+						// rather than whatever "php" its #!/usr/bin/env shebang finds first in the PATH
+						$php_binary = \Config::get('oil.phpunit.php_binary', PHP_BINARY);
+						$php_binary and $phpunit_command = escapeshellarg($php_binary).' '.$phpunit_command;
+
 						// CD to the root of Fuel and call up phpunit with the path to our config
 						$command = 'cd '.DOCROOT.'; '.$phpunit_command.' -c "'.$phpunit_config.'"';
 
